@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: visual-product-matcher-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: $PORT
+      - key: RELOAD
+        value: false
+      - key: MODEL_NAME
+        value: openai/clip-vit-base-patch32
+      - key: EMBEDDING_DIMENSION
+        value: 512
+      - key: DATA_FILE
+        value: data/products.json
+    healthCheckPath: /health
+    autoDeploy: true

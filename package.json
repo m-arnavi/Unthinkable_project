@@ -1,0 +1,23 @@
+{
+  "name": "visual-product-matcher",
+  "version": "1.0.0",
+  "description": "AI-powered visual product matching using image embeddings",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && python3 main.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && pip install -r requirements.txt && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "./start.sh",
+    "start:win": "start.bat",
+    "setup": "npm run install:all && echo '✅ Setup complete! Run npm run start to launch the application.'",
+    "generate-db": "cd backend && python3 generate_products.py"
+  },
+  "keywords": ["ai", "image-matching", "product-search", "embeddings"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
